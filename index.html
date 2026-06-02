@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evelin Cristino – Web Designer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #e91e8c;
+      --pink-light: #f472b6;
+      --pink-pale: #fce7f3;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --gray: #888;
+      --gray-light: #d1d5db;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(233, 30, 140, 0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: .05em;
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: 7px 18px;
+      border-radius: 999px;
+      color: var(--dark);
+      transition: background .2s, color .2s;
+    }
+
+    .nav-links .active a,
+    .nav-links a:hover {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .nav-cta a {
+      background: var(--pink);
+      color: var(--white) !important;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .nav-cta a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(233, 30, 140, .35);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 48px 60px;
+    }
+
+    .hero-blob {
+      position: absolute;
+      right: -80px;
+      top: 0;
+      width: 58%;
+      height: 100%;
+      background: var(--pink);
+      clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 15% 100%, 0% 50%);
+      z-index: 0;
+    }
+
+    .imageminicio {
+      position: absolute;
+      right: 190px;
+      bottom: 0;
+      height: 95%;
+      width: auto;
+      /* mantém proporção da foto */
+      max-width: 55%;
+      /* nunca ultrapassa metade da tela */
+      object-fit: contain;
+      object-position: bottom;
+      z-index: 1;
+    }
+
+    .hero-blob::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(255, 255, 255, .12) 18px, rgba(255, 255, 255, .12) 22px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+    }
+
+    .hero-content p.greeting {
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h1 span {
+      color: var(--pink);
+    }
+
+    .hero-content .subtitle {
+      font-size: 1.15rem;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .hero-socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--pink-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      font-weight: 700;
+      font-size: .75rem;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .hero-socials a:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: scale(1.12);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 12px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(233, 30, 140, .4);
+    }
+
+    .star {
+      position: absolute;
+      color: var(--pink);
+      font-size: 1.5rem;
+      z-index: 2;
+      animation: spin 8s linear infinite;
+    }
+
+    .star.s1 {
+      bottom: 12%;
+      left: 38%;
+      font-size: 1.7rem;
+    }
+
+    .star.s2 {
+      top: 22%;
+      left: 44%;
+      font-size: 4rem;
+    }
+
+    .star.s3 {
+      bottom: 30%;
+      left: 29%;
+      font-size: 2rem;
+      animation-direction: reverse;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── BLOBS DIVIDER ── */
+    .blobs-divider {
+      position: relative;
+      height: 160px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .blob-left {
+      position: absolute;
+      left: -60px;
+      top: -40px;
+      width: 280px;
+      height: 200px;
+      background: var(--pink);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 60%;
+    }
+
+    .blob-right {
+      position: absolute;
+      right: -40px;
+      top: 10px;
+      width: 180px;
+      height: 140px;
+      background: var(--pink-light);
+      border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+      opacity: .7;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 48px;
+      background: var(--white);
+    }
+
+    .about-star {
+      position: absolute;
+      color: var(--pink);
+      pointer-events: none;
+      animation: spin 8s linear infinite;
+      z-index: 0;
+    }
+
+    .about-star.as1 {
+      top: 8%;
+      left: 4%;
+      font-size: 1.8rem;
+      animation-duration: 7s;
+    }
+
+    .about-star.as2 {
+      top: 20%;
+      right: 6%;
+      font-size: 2rem;
+      animation-duration: 10s;
+      animation-direction: reverse;
+    }
+
+    .about-star.as3 {
+      bottom: 15%;
+      left: 8%;
+      font-size: 2.4rem;
+      animation-duration: 12s;
+      opacity: .6;
+    }
+
+    .about-star.as4 {
+      bottom: 8%;
+      right: 3%;
+      font-size: 1.4rem;
+      animation-duration: 9s;
+      animation-direction: reverse;
+    }
+
+    /* ── Blobs ── */
+    .about-blob {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .about-blob.ab1 {
+      width: 320px;
+      height: 260px;
+      background: var(--pink-pale);
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%;
+      top: 70px;
+      right: -80px;
+      opacity: .7;
+    }
+
+    .about-blob.ab2 {
+      width: 200px;
+      height: 180px;
+      background: var(--pink-light);
+      border-radius: 40% 60% 70% 30% / 55% 45% 60% 40%;
+      bottom: -40px;
+      left: -50px;
+      opacity: 5;
+    }
+
+    .about-blob.ab3 {
+      width: 140px;
+      height: 140px;
+      background: var(--pink-light);
+      border-radius: 50% 50% 40% 60% / 60% 40% 55% 45%;
+      bottom: 20%;
+      right: 5%;
+      opacity: .25;
+    }
+
+    /* garante que o conteúdo fique acima dos blobs */
+    .about-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: 60px;
+      align-items: start;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 2.5/4;
+      background: var(--gray-light);
+      border-radius: 24px;
+      overflow: hidden;
+      display: block;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+    }
+
+    .about-photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      /* ← foca no rosto, ajuste para "center" se preferir */
+      display: block;
+    }
+
+    .about-photo-wrap .star-deco {
+      position: absolute;
+      bottom: -20px;
+      right: -24px;
+      font-size: 2.8rem;
+      color: var(--pink);
+      animation: spin 10s linear infinite;
+    }
+
+    .about-content h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      font-size: .95rem;
+    }
+
+    .about-content h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .skills-bars {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .skill-dot {
+      width: 44px;
+      width: 56px;
+      height: 56px;
+      background: var(--pink-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .skill-dot img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+
+    .skill-dot:hover {
+      background: var(--pink);
+      transform: scale(1.1);
+    }
+
+    .about-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .about-cols h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .about-cols ul {
+      list-style: none;
+    }
+
+    .about-cols ul li {
+      font-size: .9rem;
+      color: #555;
+      padding: 3px 0;
+    }
+
+    .about-cols ul li::before {
+      content: '• ';
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .lang-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lang-label {
+      font-size: .9rem;
+      color: #555;
+      min-width: 80px;
+    }
+
+    .lang-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--pink-pale);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-bar-fill {
+      height: 100%;
+      background: var(--pink);
+      border-radius: 999px;
+    }
+
+    .lang-pct {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--pink);
+    }
+
+    /* ── PROJECTS ── */
+    #projects {
+      padding: 80px 0 60px;
+      background: var(--pink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #projects::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 200px;
+      height: 200px;
+      background: var(--white);
+      opacity: .12;
+    }
+
+    #projects::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 200px;
+      height: 200px;
+      background: var(--white);
+      opacity: .12;
+    }
+
+    .projects-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .projects-title span {
+      color: rgba(255, 255, 255, .5);
+      font-size: 1.4rem;
+    }
+
+    .projects-carousel-wrap {
+      position: relative;
+      padding: 0 60px;
+      overflow: hidden;
+    }
+
+    .projects-grid {
+      display: flex;
+      gap: 20px;
+      transition: transform .4s ease;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      flex: 0 0 calc(25% - 15px);
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s, outline .15s;
+      outline: 3px solid transparent;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .18);
+    }
+
+    .project-card.active-card {
+      outline: 3px solid var(--white);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, .25);
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      display: block;
+      background: var(--white);
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+    }
+
+    .card-body p {
+      font-size: .8rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--pink);
+      color: var(--pink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .75rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      pointer-events: none;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: var(--white);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+      transition: background .2s, color .2s;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .carousel-btn.prev {
+      left: 8px;
+    }
+
+    .carousel-btn.next {
+      right: 8px;
+    }
+
+    /* ── PROJECT DETAIL ── */
+    #project-detail {
+      max-height: 0;
+      position: relative;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(.4, 0, .2, 1), opacity 0.4s ease;
+      opacity: 0;
+      background: var(--white);
+    }
+
+    #project-detail.open {
+      max-height: 1100px;
+      opacity: 1;
+    }
+
+    .detail-inner {
+      padding: 72px 64px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 55% 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .detail-left {
+      position: relative;
+    }
+
+    .detail-img-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16/9;
+      /* proporção paisagem */
+      height: auto;
+      /* remove a altura fixa */
+      background: var(--white);
+      box-shadow: 0 24px 64px rgba(233, 30, 140, .15);
+    }
+
+    .detail-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+
+    .img-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) scale(1.08);
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .img-arrow:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .img-arrow.left {
+      left: 10px;
+    }
+
+    .img-arrow.right {
+      right: 10px;
+    }
+
+    .detail-image-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .dot-img {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-pale);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot-img.active {
+      background: var(--pink);
+      transform: scale(1.3);
+    }
+
+    .detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .detail-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-pale);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .dot.active {
+      background: var(--pink);
+      transform: scale(1.2);
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--pink-pale);
+      background: none;
+      color: var(--pink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+
+    .arrow-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      margin-left: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gray-light);
+      background: none;
+      color: var(--gray);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+
+    .detail-close:hover {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .detail-right h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .detail-right p {
+      color: #555;
+      line-height: 1.7;
+      font-size: .95rem;
+      margin-bottom: 28px;
+    }
+
+    .detail-right h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .detail-right ul {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .detail-right ul li {
+      font-size: .95rem;
+      color: #555;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--pink-pale);
+    }
+
+    .detail-right ul li::before {
+      content: '• ';
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, .6);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: .85rem;
+    }
+
+    footer span {
+      color: var(--pink);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero {
+        padding: 100px 24px 60px;
+        background: linear-gradient(135deg, var(--white) 60%, var(--pink) 100%);
+      }
+
+      .hero-blob {
+        display: none;
+      }
+
+      .imageminicio {
+        height: 55%;
+        max-width: 60%;
+        opacity: 0.25;
+        /* suaviza para não cobrir o texto em tablet */
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .project-card {
+        flex: 0 0 calc(50% - 10px);
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .detail-img-wrap {
+        aspect-ratio: 16/9;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+
+      .imageminicio {
+        display: none;
+        /* esconde em mobile, texto tem prioridade */
+      }
+
+      .project-card {
+        flex: 0 0 85%;
+      }
+
+      .about-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-inner {
+        padding: 48px 24px;
+      }
+
+      .detail-img-wrap {
+        aspect-ratio: 16/9;
+        height: auto;
+      }
+
+      .detail-right h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Portfolio</div>
+    <ul class="nav-links">
+      <li class="active"><a href="#hero">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+    <div class="nav-cta"><a href="https://linktr.ee/evelin.cristino">✦ Contact me</a></div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-blob">
+      <img src="imagens/Foto inicio.png" class="imageminicio">
+    </div>
+    <div class="star s1">✦</div>
+    <div class="star s2">✦</div>
+    <div class="star s3">✦</div>
+    <div class="hero-content">
+      <p class="greeting">Olá, meu nome é</p>
+      <h1>Evelin <span>Cristino</span></h1>
+      <p class="subtitle">e eu sou web designer!</p>
+      <div class="hero-socials">
+        <a href="mailto:evelinvitoria.ofc@gmail.com?subject=Contato%20pelo%20portfólio&body=Olá,%20vim%20pelo%20seu%20portfólio!"
+          title="Gmail">M</a>
+        <a href="https://wa.me/5511986786321?text=Olá,%20vim%20pelo%20seu%20portfólio!" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/evelin-cristino-b33921266/" title="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
+      </div>
+      <a href="/arquivos/curriculo_evelin_cristino.pdf" class="btn-primary">✦ Currículo</a>
+    </div>
+  </section>
+
+  <!-- BLOBS DIVIDER -->
+  <div class="blobs-divider">
+    <div class="blob-left"></div>
+    <div class="blob-right"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-star as1">✦</div>
+    <div class="about-star as2">✦</div>
+    <div class="about-star as3">✦</div>
+    <div class="about-star as4">✦</div>
+
+    <!-- blobs decorativos -->
+    <div class="about-blob ab1"></div>
+    <div class="about-blob ab2"></div>
+    <div class="about-blob ab3"></div>
+
+    <div class="about-grid reveal">
+      <div class="about-photo-wrap">
+        <div class="about-photo-placeholder">
+          <img src="imagens/eu.jpg" alt="Evelin Cristino">
+        </div>
+        <div class="star-deco">✦</div>
+      </div>
+      <div class="about-content">
+        <h2>About me</h2>
+        <p>Sou uma web designer apaixonada por criar experiências digitais únicas e memoráveis. Combino estética visual
+          forte com usabilidade para entregar projetos que encantam e convertem. Sempre em busca de novas tendências e
+          desafios criativos.</p>
+        <h3>Software Skills</h3>
+        <div class="skills-bars">
+          <div class="skill-dot" title="Figma">
+            <img src="imagens/icones/Figma-Logo-PNG-Cutout.png">
+          </div>
+          <div class="skill-dot" title="HTML">
+            <img src="imagens/icones/html.png">
+          </div>
+          <div class="skill-dot" title="CSS">
+            <img src="imagens/icones/css-logo.png">
+          </div>
+          <div class="skill-dot" title="JavaScript">
+            <img src="imagens/icones/javascript-logo.png">
+          </div>
+        </div>
+        <div class="about-cols">
+          <div>
+            <h4>Formação</h4>
+            <ul>
+              <li>Etec Carapicuíba _ Desenvolvimento de Sistemas</li>
+              <li>Fatec Barueri – Design de Mídias Digitais</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Experiência</h4>
+            <ul>
+              <li>Projetos escolares</li>
+              <li>TCC</li>
+              <li>Freelances</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Linguagem</h3>
+        <div class="lang-row">
+          <span class="lang-label">Português</span>
+          <div class="lang-bar-bg">
+            <div class="lang-bar-fill" style="width:100%"></div>
+          </div>
+          <span class="lang-pct">100%</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-label">Inglês</span>
+          <div class="lang-bar-bg">
+            <div class="lang-bar-fill" style="width:80%"></div>
+          </div>
+          <span class="lang-pct">80%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="projects-title"><span>✦ ✦ ✦</span> Projetos <span>✦ ✦ ✦</span></h2>
+    <div class="projects-carousel-wrap">
+      <button class="carousel-btn prev" id="carouselPrev">&#8592;</button>
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card reveal" data-index="0" onclick="openDetail(0)">
+          <img class="card-thumb" src="imagens/aura/aura-logo.png" alt="Aura">
+          <div class="card-body">
+            <p>Projeto De TCC Aura: Plataforma voltada ao auxílio no cuidado da saúde mental, desenvolvida para
+              aproximar pacientes e profissionais por meio de uma experiência acessível e organizada.</p>
+            <span class="btn-outline">Veja Mais</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-index="1" onclick="openDetail(1)">
+          <img class="card-thumb" src="imagens/yodalearn/yoda-logo.png" alt="yodalearn">
+          <div class="card-body">
+            <p>YodaLearn é um projeto interdisciplinar de uma plataforma de estudos para vestibulares inspirada em Star
+              Wars, criada para tornar a aprendizagem mais divertida, dinâmica e envolvente.</p>
+            <span class="btn-outline">Veja Mais</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-index="2" onclick="openDetail(2)">
+          <img class="card-thumb" src="imagens/caicara/caicara-logo.png" alt="caicara">
+          <div class="card-body">
+            <p>Essência Litorânea é um projeto interdisciplinar que visa divulgar e valorizar a cultura caiçara,
+              promovendo conhecimento sobre suas tradições, história e modo de vida.</p>
+            <span class="btn-outline">Veja Mais</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-index="3" onclick="openDetail(3)">
+          <img class="card-thumb" src="imagens/ecotrack/ecotrack-logo.png" alt="ecotrack">
+          <div class="card-body">
+            <p>EcoTrack é um projeto interdisciplinar que incentiva práticas sustentáveis por meio do monitoramento e da
+              conscientização ambiental, auxiliando usuários a acompanhar e reduzir seus impactos no meio ambiente.</p>
+            <span class="btn-outline" href="https://ecotrack-frontend-deploy.vercel.app/">Veja Mais</span>
+          </div>
+        </div>
+
+      </div>
+      <button class="carousel-btn next" id="carouselNext">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- PROJECT DETAIL (hidden by default, opens on card click) -->
+  <section id="project-detail">
+    <div class="detail-inner">
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="detail-img-wrap">
+            <img id="detailImage" src="" alt="" />
+            <button class="img-arrow left" onclick="navigateImage(-1)">&#8592;</button>
+            <button class="img-arrow right" onclick="navigateImage(1)">&#8594;</button>
+          </div>
+        </div>
+        <div class="detail-right">
+          <h2 id="detailTitle"></h2>
+          <p id="detailDesc"></p>
+          <h3>Funções</h3>
+          <ul id="detailFunctions"></ul>
+          <a href="#" class="btn-primary" id="detailLink">Acesse</a>
+        </div>
+      </div>
+      <div id="detailImageDots" class="detail-image-dots"></div>
+      <div class="detail-nav">
+        <button class="arrow-btn" id="detailPrev" onclick="navigateDetail(-1)">&#8592;</button>
+        <div class="detail-dots" id="detailDots"></div>
+        <button class="arrow-btn" id="detailNext" onclick="navigateDetail(1)">&#8594;</button>
+        <button class="detail-close" onclick="closeDetail()" title="Fechar">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Feito com <span>♥</span> por Evelin Cristino &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+  <script>
+    // ── Project data ──
+    const projects = [
+      {
+        title: 'Aura (TCC)',
+        desc: 'Aura foi meu projeto de Trabalho de Conclusão de Curso (TCC), desenvolvido em equipe com minhas colegas, com o objetivo de promover o cuidado com a saúde mental dos jovens. A plataforma conecta pacientes, psicólogos e clínicas em um único ambiente digital, oferecendo recursos como diário de emoções, acompanhamento psicológico, agendamento de consultas, gerenciamento de pacientes e suporte por chatbot, tornando o acesso ao apoio psicológico mais prático e acessível.',
+        functions: ['Design de interface (UX/UI)', 'Prototipação de telas', 'Desenvolvimento web', 'Planejamento de funcionalidades', 'Estruturação do projeto', 'Apresentação da solução'],
+        link: 'https://aura-tcc-frontend-main.vercel.app/',
+        images: [
+          'imagens/aura/img1.png',
+          'imagens/aura/img2.png',
+          'imagens/aura/img3.png',
+          'imagens/aura/img4.png',
+          'imagens/aura/img5.png',
+          'imagens/aura/img6.png',
+          'imagens/aura/img7.png',
+          'imagens/aura/img8.png',
+          'imagens/aura/img9.png',
+          'imagens/aura/img10.png',
+          'imagens/aura/img11.png',
+          'imagens/aura/img12.png',
+          'imagens/aura/img13.png',
+          'imagens/aura/img14.png',
+          'imagens/aura/img15.png',
+          'imagens/aura/img16.png',
+          'imagens/aura/img17.png',
+          'imagens/aura/img18.png',
+          'imagens/aura/img19.png',
+          'imagens/aura/img20.png',
+          'imagens/aura/img21.png',
+        ]
+      },
+      {
+        title: 'YodaLearn',
+        desc: 'Projeto interdisciplinar de uma plataforma de estudos para vestibulares inspirada no universo Star Wars, desenvolvida para tornar o aprendizado mais divertido, interativo e motivador por meio de elementos de gamificação.',
+        functions: ['Desenvolvimento da interface da plataforma (UI/UX)', 'Criação de protótipos e identidade visual temática', 'Planejamento da experiência do usuário e da gamificação', 'Desenvolvimento das páginas e funcionalidades da plataforma', 'Organização e estruturação do projeto interdisciplinar', 'Apresentação e validação da proposta educacional.'],
+        link: '#',
+        images: [
+          'imagens/yodalearn/inicio.png',
+          'imagens/yodalearn/home.png',
+          'imagens/yodalearn/ch.png',
+          'imagens/yodalearn/diciplinas.png',
+          'imagens/yodalearn/flashcard.png',
+          'imagens/yodalearn/pomodoro.png',
+          'imagens/yodalearn/chatbot.png'
+        ]
+      },
+      {
+        title: 'Essência Litorânea',
+        desc: 'Projeto interdisciplinar desenvolvido com o objetivo de divulgar e valorizar a cultura caiçara, promovendo conhecimento sobre suas tradições, história, costumes e contribuições para a identidade cultural do litoral brasileiro.',
+        functions: ['Pesquisa e levantamento de informações sobre a cultura caiçara', 'Organização e produção do conteúdo apresentado', 'Desenvolvimento da interface e identidade visual do projeto', 'Criação de materiais informativos e educativos', 'Planejamento da estrutura e navegação da plataforma', 'Apresentação e divulgação dos resultados do projeto.'],
+        link: 'https://essencia-litoranea.github.io/Inter_Caicaras_2023/index.html',
+        images: [
+          'imagens/caicara/Home.png',
+          'imagens/caicara/Cultura.png',
+          'imagens/caicara/Lugares.png',
+          'imagens/caicara/Saberes.png',
+        ]
+      },
+      {
+        title: 'Ecotrack',
+        desc: 'Projeto interdisciplinar voltado à conscientização ambiental e ao incentivo de práticas sustentáveis, permitindo que os usuários acompanhem seus hábitos e impactos no meio ambiente por meio de uma plataforma digital. Projeto exposto em Hackteen da empresa Venturus',
+        functions: ['Desenvolvimento da interface da plataforma (UI/UX)', 'Criação de protótipos e telas responsivas', 'Desenvolvimento front-end com HTML, CSS e JavaScript', 'Integração das funcionalidades de cadastro e login', 'Planejamento das funcionalidades e organização do projeto'],
+        link: 'https://ecotrack-frontend-deploy.vercel.app/',
+        images: [
+          'imagens/ecotrack/Cad - Desktop.png',
+          'imagens/ecotrack/Cadastro - Desktop.png',
+          'imagens/ecotrack/tela inicial.png',
+          'imagens/ecotrack/sobre - garrafa.png',
+          'imagens/ecotrack/histórico.png',
+          'imagens/ecotrack/ranking.png',
+          'imagens/ecotrack/profile.png'
+        ]
+      }
+    ];
+
+    let currentDetail = 0;
+    let carouselOffset = 0;
+    let currentDetailImage = 0;
+
+    function renderDetail() {
+      const p = projects[currentDetail];
+      currentDetailImage = 0; // reseta ao trocar de projeto
+
+      document.getElementById('detailTitle').textContent = p.title;
+      document.getElementById('detailDesc').textContent = p.desc;
+      document.getElementById('detailLink').href = p.link;
+
+      const ul = document.getElementById('detailFunctions');
+      ul.innerHTML = p.functions.map(f => `<li>${f}</li>`).join('');
+
+      // Renderiza a imagem atual do carrossel interno
+      renderDetailImage();
+
+      // Dots de navegação entre PROJETOS
+      const dotsEl = document.getElementById('detailDots');
+      dotsEl.innerHTML = projects.map((_, i) =>
+        `<div class="dot ${i === currentDetail ? 'active' : ''}" onclick="openDetail(${i})"></div>`
+      ).join('');
+
+      // Destaca card ativo
+      document.querySelectorAll('.project-card').forEach(c => {
+        c.classList.toggle('active-card', parseInt(c.dataset.index) === currentDetail);
+      });
+    }
+
+    function renderDetailImage() {
+      const images = projects[currentDetail].images;
+      const total = images.length;
+      const img = document.getElementById('detailImage');
+
+      img.classList.add('fade');
+      setTimeout(() => {
+        img.src = images[currentDetailImage];  // ← garante que sempre tem src
+        img.onload = () => img.classList.remove('fade');  // ← remove fade só após carregar
+      }, 180);
+
+      document.getElementById('imgCounter').textContent = `${currentDetailImage + 1} / ${total}`;
+
+      document.getElementById('detailImageDots').innerHTML =
+        images.map((_, i) =>
+          `<button class="dot-img ${i === currentDetailImage ? 'active' : ''}" onclick="goToImage(${i})"></button>`
+        ).join('');
+
+      const show = total > 1;
+      document.querySelectorAll('.img-arrow').forEach(a => a.style.display = show ? '' : 'none');
+      document.getElementById('imgCounter').style.display = show ? '' : 'none';
+
+
+      // Dots internos de imagem
+      const dotsImg = document.getElementById('detailImageDots');
+      dotsImg.innerHTML = images.map((_, i) =>
+        `<div class="dot-img ${i === currentDetailImage ? 'active' : ''}" onclick="goToImage(${i})"></div>`
+      ).join('');
+    }
+
+    function goToImage(i) {
+      currentDetailImage = i;
+      renderDetailImage();
+    }
+
+    function navigateImage(dir) {
+      const total = projects[currentDetail].images.length;
+      currentDetailImage = (currentDetailImage + dir + total) % total;
+      renderDetailImage();
+    }
+
+    // ── Open detail section ──
+    function openDetail(index) {
+      currentDetail = index;
+      currentDetailImage = 0;
+      renderDetail();
+      const img = document.getElementById('detailImage');
+      img.src = projects[index].images[0];
+      const detail = document.getElementById('project-detail');
+      detail.classList.add('open');
+      // Scroll to detail section smoothly
+      setTimeout(() => {
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    function closeDetail() {
+      document.getElementById('project-detail').classList.remove('open');
+      document.querySelectorAll('.project-card').forEach(c => c.classList.remove('active-card'));
+    }
+
+    function navigateDetail(dir) {
+      currentDetail = (currentDetail + dir + projects.length) % projects.length;
+      currentDetailImage = 0;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const p = projects[currentDetail];
+      document.getElementById('detailTitle').textContent = p.title;
+      document.getElementById('detailDesc').textContent = p.desc;
+      document.getElementById('detailLink').href = p.link;
+
+      const ul = document.getElementById('detailFunctions');
+      ul.innerHTML = p.functions.map(f => `<li>${f}</li>`).join('');
+
+      // Dots
+      const dotsEl = document.getElementById('detailDots');
+      dotsEl.innerHTML = projects.map((_, i) =>
+        `<div class="dot ${i === currentDetail ? 'active' : ''}" onclick="openDetail(${i})"></div>`
+      ).join('');
+
+      // Highlight active card
+      document.querySelectorAll('.project-card').forEach(c => {
+        c.classList.toggle('active-card', parseInt(c.dataset.index) === currentDetail);
+      });
+    }
+
+    // ── Cards carousel ──
+    const grid = document.getElementById('projectsGrid');
+    document.getElementById('carouselPrev').addEventListener('click', () => shiftCarousel(-1));
+    document.getElementById('carouselNext').addEventListener('click', () => shiftCarousel(1));
+
+    function shiftCarousel(dir) {
+      const cards = grid.querySelectorAll('.project-card');
+      const visibleCount = window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : 4;
+      const max = Math.max(0, cards.length - visibleCount);
+      carouselOffset = Math.min(Math.max(carouselOffset + dir, 0), max);
+      const cardW = cards[0].offsetWidth + 20;
+      grid.style.transform = `translateX(-${carouselOffset * cardW}px)`;
+    }
+
+    // ── Sticky nav ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Active nav link ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links li');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(li => {
+        li.classList.remove('active');
+        if (li.querySelector('a')?.getAttribute('href') === `#${current}`) li.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
